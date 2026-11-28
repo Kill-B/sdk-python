@@ -15,8 +15,6 @@ class ApiRequests:
             The email for authentication.
         password : str
             The password for authentication.
-        api_key : str, optional
-            An optional API key for authentication.
 
         Methods:
         -------
@@ -27,7 +25,7 @@ class ApiRequests:
         request(method, endpoint, **kwargs) -> dict:
             Makes a request to the API and handles authentication.
     """
-    def __init__(self, environment: str, email: str, password: str, api_key: str = None):
+    def __init__(self, environment: str, email: str, password: str):
         """
             Constructs all the necessary attributes for the APIRequests object.
 
@@ -39,19 +37,15 @@ class ApiRequests:
                 The email for authentication.
             password : str
                 The password for authentication.
-            api_key : str, optional
-                An API key for authentication.
         """
         self.environment = environment
-        self.api_key = api_key
         self.access_token = None
         self.base_url = ''
         self.email = email
         self.password = password
         self.expires_at = 0
         self.token_expiry = None
-        self.headers = {"x-api-key": self.api_key,
-                        "Authorization": f"Bearer {self.access_token}" if self.access_token else None}
+        self.headers = {"Authorization": f"Bearer {self.access_token}" if self.access_token else None}
 
     def get_base_url(self):
         """
@@ -63,7 +57,7 @@ class ApiRequests:
                 Returns the base URL of the API.
         """
         if self.environment == 'SANDBOX':
-            self.base_url = 'https://teste-94u93qnn.uc.gateway.dev/api/v2'
+            self.base_url = 'https://sandbox.killb.app/api/v2'
             return self.base_url
         if self.environment == 'PRODUCTION':
             self.base_url = 'https://killb.app/api/v2'
@@ -119,7 +113,7 @@ class ApiRequests:
             Authenticates the user and retrieves an access token.
         """
         response_auth = re.post(url=f'{self.get_base_url()}/auth/login',
-                                data={"email": self.email, "password": self.password}, headers={"x-api-key": self.api_key})
+                                data={"email": self.email, "password": self.password})
         response = response_auth.json()
 
         if response_auth.status_code >= 200:

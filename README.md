@@ -31,10 +31,13 @@ from killb.client import Client
 
 # ENVIRONMENT -> available environment is SANDBOX and PRODUCTION - please test first to go to PRODUCTION
 
-# Replace with your environment, email, password, and API key
-client = Client(environment="SANDBOX", email="your@email.com", password="your_password",
-                api_key="your_api_key")
+# Replace with your environment, email and password
+client = Client(environment="SANDBOX", email="your@email.com", password="your_password")
 ```
+
+`SANDBOX` calls `https://sandbox.killb.app/api/v2` and `PRODUCTION` calls `https://killb.app/api/v2`.
+
+> **Upgrading to 2.0.0:** `Client` and `ApiRequests` no longer take an `api_key` argument, and the SDK no longer sends that key with its requests; the KillB API never used it. If your code passes `api_key=...`, remove that argument. Nothing else changes.
 
 ### Creating a User
 

@@ -28,11 +28,11 @@ class Client:
 
         Methods
         -------
-        __init__(environment: str, email: str, password: str, api_key: str = None)
+        __init__(environment: str, email: str, password: str)
             Initializes the Client with the given credentials and authenticates the user.
     """
-    def __init__(self, environment: str, email: str, password: str, api_key: str = None):
-        self.api_requests = ApiRequests(environment=environment, email=email, password=password, api_key=api_key)
+    def __init__(self, environment: str, email: str, password: str):
+        self.api_requests = ApiRequests(environment=environment, email=email, password=password)
         self.api_requests.authenticate()
         self.Account = Account(self.api_requests)
         self.User = User(self.api_requests)
