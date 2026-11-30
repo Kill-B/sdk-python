@@ -72,7 +72,7 @@ jobs:
     timeout-minutes: 10
     environment:
       name: pypi
-      url: https://pypi.org/p/killb-sdk-python
+      url: https://pypi.org/p/killb-sdk
     concurrency:
       group: pypi-publish
       cancel-in-progress: false
