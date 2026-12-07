@@ -28,6 +28,28 @@ class WalletNetwork(Enum):
     POLYGON = "POLYGON"
 
 
+class SourceOfFunds(Enum):
+    EMPLOYMENT = "EMPLOYMENT"
+    SAVINGS = "SAVINGS"
+    WINNINGS = "WINNINGS"
+    MARITAL = "MARITAL"
+    REAL_ESTATE = "REAL_ESTATE"
+    TRUST = "TRUST"
+    INVESTMENT = "INVESTMENT"
+    OTHER = "OTHER"
+    COMPANY = "COMPANY"
+    COMPANY_CAPITAL = "COMPANY_CAPITAL"
+    LOAN = "LOAN"
+    PRIVATE_CAPITAL = "PRIVATE_CAPITAL"
+    GRANT = "GRANT"
+
+
+class AccountKycProfile(TypedDict):
+    """KYC answers about a person account owner. Not allowed with companyName."""
+    isPep: bool
+    sourceOfFunds: SourceOfFunds
+
+
 class PSEDocumentType(TypedDict, total=False):
     type: DocumentType
     number: str
@@ -44,6 +66,8 @@ class PSEAccount(TypedDict, total=False):
     middleName: Optional[str]
     lastName: str
     companyName: Optional[str]
+    nationality: Optional[str]
+    kycProfile: Optional[AccountKycProfile]
     email: str
     phone: str
     accountNumber: str
@@ -65,6 +89,8 @@ class WalletAccount(TypedDict, total=False):
     middleName: Optional[str]
     lastName: str
     companyName: Optional[str]
+    nationality: Optional[str]
+    kycProfile: Optional[AccountKycProfile]
     email: str
     phone: str
     document: PSEDocumentType
@@ -85,6 +111,8 @@ class SPEIAccount(TypedDict, total=False):
     middleName: Optional[str]
     lastName: str
     companyName: Optional[str]
+    nationality: Optional[str]
+    kycProfile: Optional[AccountKycProfile]
     email: str
     phone: str
     document: PSEDocumentType

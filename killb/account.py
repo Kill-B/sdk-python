@@ -43,6 +43,9 @@ class Account:
             ----------
             data : AccountData
                 The account creation data. The structure depends on the account type.
+                The owner is a person (firstName and lastName) or a company (companyName),
+                never both. Person owners may also send nationality (ISO 3166-1 alpha-2)
+                and kycProfile (isPep, sourceOfFunds).
 
                 - For a PSE account:
                     {
@@ -52,7 +55,11 @@ class Account:
                             "firstName": "John",
                             "middleName": "A",
                             "lastName": "Doe",
-                            "companyName": "Example Corp",
+                            "nationality": "CO",
+                            "kycProfile": {
+                                "isPep": False,
+                                "sourceOfFunds": "EMPLOYMENT"
+                            },
                             "email": "john.doe@example.com",
                             "phone": "1234567890",
                             "accountNumber": "123456789",
@@ -77,7 +84,6 @@ class Account:
                             "firstName": "John",
                             "middleName": "A",
                             "lastName": "Doe",
-                            "companyName": "Example Corp",
                             "email": "john.doe@example.com",
                             "phone": "1234567890",
                             "document": {
@@ -101,7 +107,6 @@ class Account:
                             "firstName": "John",
                             "middleName": "A",
                             "lastName": "Doe",
-                            "companyName": "Example Corp",
                             "email": "john.doe@example.com",
                             "phone": "1234567890",
                             "document": {
