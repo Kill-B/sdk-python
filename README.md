@@ -83,6 +83,8 @@ You can create account using the Account class:
 	"data": {
 		"firstName": "Selina",
 		"lastName": "Kyle",
+		"nationality": "MX",
+		"kycProfile": {"isPep": False, "sourceOfFunds": "EMPLOYMENT"},
         "phone": "+5511933222111",
         "email": "selina@cat.com",
         "bankCode": "1211",
