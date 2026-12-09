@@ -1,4 +1,4 @@
-from typing import TypedDict, Optional, List, Union
+from typing import Optional, TypedDict, Union
 from enum import Enum
 
 
@@ -61,3 +61,8 @@ class SimulateQuotationResponse(TypedDict, total=False):
     rate: int
     cashInMethod: CashInMethod
     cashOutMethod: CashOutMethod
+
+
+class UpdateQuotation(TypedDict, total=False):
+    fromAmount: Union[int, float]
+    toAmount: Union[int, float]

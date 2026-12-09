@@ -1,6 +1,9 @@
-from typing import List
+from typing import List, Optional
 
-from killb.types.account import AccountData, AccountCreateResponse, AccountUpdateData
+from killb._helpers import encode_id, with_query
+
+from killb.types.account import (AccountData, AccountCreateResponse, AccountUpdateData, AccountGetByQuery,
+                                 AccountGetByQueryResponse)
 from killb.api_requests import ApiRequests
 
 
@@ -179,3 +182,19 @@ class Account:
                 The user's accounts, as a list of dictionaries.
         """
         return self.api_requests.request(method="GET", endpoint=f"accounts/userId/{user_id}")
+
+    def list(self, query: Optional[AccountGetByQuery] = None) -> AccountGetByQueryResponse:
+        """
+            Lists accounts, filtered by user, type, account fields, limit and page.
+
+            Example
+            -------
+            >>> client.Account.list({"userId": "1f0c6a4e-b2d3-4e5f-a6b7-c8d9eafbfc1d", "type": "BREB"})
+        """
+        return self.api_requests.request(method="GET", endpoint=with_query("accounts", query))
+
+    def delete(self, account_id: str) -> None:
+        """
+            Deletes an account. Returns None.
+        """
+        return self.api_requests.request(method="DELETE", endpoint=f"accounts/{encode_id(account_id)}")

@@ -1,6 +1,8 @@
+from killb._helpers import FileInput, encode_id, read_file
 from killb.api_requests import ApiRequests
-from killb.types.user import UserCreateData, UserCreateResponse, PersonData, CompanyData, GetUserByQuery
-from typing import Union
+from killb.types.user import (UserCreateData, UserCreateResponse, PersonData, CompanyData, GetUserByQuery,
+                              GetUserByIdResponse)
+from typing import Optional, Union
 from urllib.parse import urlencode
 
 
@@ -171,3 +173,67 @@ class User:
         """
         query_string = urlencode(data)
         return self.api_requests.request(method="GET", endpoint=f"users?{query_string}")
+
+    def get_by_id(self, user_id: str) -> GetUserByIdResponse:
+        """
+            Retrieves a user by its ID.
+        """
+        return self.api_requests.request(method="GET", endpoint=f"users/{encode_id(user_id)}")
+
+    def delete(self, user_id: str) -> None:
+        """
+            Deletes a user. Returns None.
+        """
+        return self.api_requests.request(method="DELETE", endpoint=f"users/{encode_id(user_id)}")
+
+    def upload_person_document(self, user_id: str, document_type: str, front_document: FileInput,
+                               back_document: Optional[FileInput] = None, front_filename: Optional[str] = None,
+                               back_filename: Optional[str] = None) -> Optional[dict]:
+        """
+            Uploads a person's identity document (front and, optionally, back) as multipart/form-data.
+
+            Parameters
+            ----------
+            user_id : str
+                The user ID.
+            document_type : str
+                The document type, for example "PASSPORT".
+            front_document, back_document : str | Path | bytes | binary file
+                A path, the content as bytes, or a file opened in binary mode.
+            front_filename, back_filename : str, optional
+                Default to the path's base name, the open file's name or "document".
+
+            Returns
+            -------
+            dict or None
+                The API body as received, or None when it is empty.
+
+            Raises
+            ------
+            FileNotFoundError, TypeError
+                Before any request, when a file can't be read or is of an unsupported type.
+
+            Example
+            -------
+            >>> client.User.upload_person_document(user["id"], "PASSPORT", "./passport-front.jpg")
+        """
+        return self._upload_document("users/person/document", user_id, document_type, front_document,
+                                     back_document, front_filename, back_filename)
+
+    def upload_company_document(self, user_id: str, document_type: str, front_document: FileInput,
+                                back_document: Optional[FileInput] = None, front_filename: Optional[str] = None,
+                                back_filename: Optional[str] = None) -> Optional[dict]:
+        """
+            Uploads a company's document (front and, optionally, back) as multipart/form-data. Same parameters
+            and errors as upload_person_document.
+        """
+        return self._upload_document("users/company/document", user_id, document_type, front_document,
+                                     back_document, front_filename, back_filename)
+
+    def _upload_document(self, endpoint, user_id, document_type, front_document, back_document, front_filename,
+                         back_filename):
+        files = {"frontDocument": read_file(front_document, front_filename)}
+        if back_document is not None:
+            files["backDocument"] = read_file(back_document, back_filename)
+        return self.api_requests.request(method="POST", endpoint=endpoint,
+                                         data={"userId": user_id, "documentType": document_type}, files=files)

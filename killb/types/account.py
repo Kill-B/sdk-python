@@ -97,6 +97,7 @@ class WalletAccount(TypedDict, total=False):
     currency: WalletCurrency
     network: WalletNetwork
     address: str
+    countryCode: Optional[str]
 
 
 class WalletAccountUpdate(TypedDict, total=False):
@@ -128,10 +129,363 @@ class SPEIAccountUpdate(TypedDict, total=False):
     clabeType: Optional[str]
 
 
+class AccountType(Enum):
+    """The account types POST /accounts accepts."""
+    PSE = "PSE"
+    ACH = "ACH"
+    ACH_HN = "ACH_HN"
+    ACH_SV = "ACH_SV"
+    ACH_NI = "ACH_NI"
+    ACH_GT = "ACH_GT"
+    ACH_PA = "ACH_PA"
+    ACH_BO = "ACH_BO"
+    WIRE = "WIRE"
+    WALLET = "WALLET"
+    COELSA = "COELSA"
+    BREB = "BREB"
+    SPEI = "SPEI"
+    PIX = "PIX"
+    CCI = "CCI"
+    CUSTODIAL = "CUSTODIAL"
+    TRANSFIYA = "TRANSFIYA"
+    SWIFT = "SWIFT"
+    SPI = "SPI"
+    SPI_PY = "SPI_PY"
+    SPI_DO = "SPI_DO"
+    SINPE = "SINPE"
+
+
+class CompanyUserDocument(TypedDict, total=False):
+    type: str
+    number: str
+    issuedCountryCode: str
+
+
+class PersonUserDocument(TypedDict, total=False):
+    type: str
+    number: str
+    issuedCountryCode: str
+    expeditionDate: Optional[str]
+    cic: Optional[str]
+    identificadorCiudadano: Optional[str]
+    ocr: Optional[str]
+    numeroEmision: Optional[str]
+
+
+class Address(TypedDict, total=False):
+    street1: str
+    street2: Optional[str]
+    city: str
+    state: str
+    zipCode: str
+    countryCode: str
+
+
+class WireAccountData(TypedDict, total=False):
+    firstName: Optional[str]
+    middleName: Optional[str]
+    lastName: Optional[str]
+    companyName: Optional[str]
+    nationality: Optional[str]
+    kycProfile: Optional[AccountKycProfile]
+    email: Optional[str]
+    phone: Optional[str]
+    document: Union[CompanyUserDocument, PersonUserDocument]
+    accountNumber: str
+    routingNumber: str
+    bankName: str
+    bankAddress: Address
+    countryCode: str
+
+
+class AchAccountData(TypedDict, total=False):
+    firstName: Optional[str]
+    middleName: Optional[str]
+    lastName: Optional[str]
+    companyName: Optional[str]
+    nationality: Optional[str]
+    kycProfile: Optional[AccountKycProfile]
+    email: Optional[str]
+    phone: Optional[str]
+    document: Union[CompanyUserDocument, PersonUserDocument]
+    bankName: str
+    routingNumber: str
+    accountNumber: str
+    type: str
+    countryCode: str
+
+
+class AchHnAccountData(TypedDict, total=False):
+    firstName: Optional[str]
+    middleName: Optional[str]
+    lastName: Optional[str]
+    companyName: Optional[str]
+    nationality: Optional[str]
+    kycProfile: Optional[AccountKycProfile]
+    email: Optional[str]
+    phone: Optional[str]
+    document: Union[CompanyUserDocument, PersonUserDocument]
+    bankName: str
+    accountNumber: str
+    bankCode: str
+    type: str
+    countryCode: str
+
+
+class AchSvAccountData(TypedDict, total=False):
+    firstName: Optional[str]
+    middleName: Optional[str]
+    lastName: Optional[str]
+    companyName: Optional[str]
+    nationality: Optional[str]
+    kycProfile: Optional[AccountKycProfile]
+    email: Optional[str]
+    phone: Optional[str]
+    document: Union[CompanyUserDocument, PersonUserDocument]
+    bankName: str
+    accountNumber: str
+    bankCode: str
+    type: str
+    countryCode: str
+
+
+class AchNiAccountData(TypedDict, total=False):
+    firstName: Optional[str]
+    middleName: Optional[str]
+    lastName: Optional[str]
+    companyName: Optional[str]
+    nationality: Optional[str]
+    kycProfile: Optional[AccountKycProfile]
+    email: Optional[str]
+    phone: Optional[str]
+    document: Union[CompanyUserDocument, PersonUserDocument]
+    bankName: str
+    accountNumber: str
+    bankCode: str
+    type: str
+    countryCode: str
+
+
+class AchGtAccountData(TypedDict, total=False):
+    firstName: Optional[str]
+    middleName: Optional[str]
+    lastName: Optional[str]
+    companyName: Optional[str]
+    nationality: Optional[str]
+    kycProfile: Optional[AccountKycProfile]
+    email: Optional[str]
+    phone: Optional[str]
+    document: Union[CompanyUserDocument, PersonUserDocument]
+    bankName: str
+    accountNumber: str
+    bankCode: str
+    type: str
+    countryCode: str
+
+
+class AchPaAccountData(TypedDict, total=False):
+    firstName: Optional[str]
+    middleName: Optional[str]
+    lastName: Optional[str]
+    companyName: Optional[str]
+    nationality: Optional[str]
+    kycProfile: Optional[AccountKycProfile]
+    email: Optional[str]
+    phone: Optional[str]
+    document: Union[CompanyUserDocument, PersonUserDocument]
+    accountNumber: str
+    bankCode: str
+    type: str
+    countryCode: str
+
+
+class AchBoAccountData(TypedDict, total=False):
+    firstName: Optional[str]
+    middleName: Optional[str]
+    lastName: Optional[str]
+    companyName: Optional[str]
+    nationality: Optional[str]
+    kycProfile: Optional[AccountKycProfile]
+    email: Optional[str]
+    phone: Optional[str]
+    document: Union[CompanyUserDocument, PersonUserDocument]
+    accountNumber: str
+    bankCode: str
+    type: str
+    countryCode: str
+
+
+class TransfiyaAccountData(TypedDict, total=False):
+    firstName: Optional[str]
+    middleName: Optional[str]
+    lastName: Optional[str]
+    companyName: Optional[str]
+    nationality: Optional[str]
+    kycProfile: Optional[AccountKycProfile]
+    email: Optional[str]
+    phone: Optional[str]
+    document: Union[CompanyUserDocument, PersonUserDocument]
+    account: str
+    type: str
+    countryCode: str
+
+
+class SwiftAccountData(TypedDict, total=False):
+    firstName: Optional[str]
+    middleName: Optional[str]
+    lastName: Optional[str]
+    companyName: Optional[str]
+    nationality: Optional[str]
+    kycProfile: Optional[AccountKycProfile]
+    email: Optional[str]
+    phone: Optional[str]
+    document: Union[CompanyUserDocument, PersonUserDocument]
+    accountNumber: str
+    bankName: str
+    swiftCode: str
+    bankAddress: Address
+    countryCode: str
+
+
+class PixAccountData(TypedDict, total=False):
+    firstName: Optional[str]
+    middleName: Optional[str]
+    lastName: Optional[str]
+    companyName: Optional[str]
+    nationality: Optional[str]
+    kycProfile: Optional[AccountKycProfile]
+    phone: Optional[str]
+    email: Optional[str]
+    document: Union[CompanyUserDocument, PersonUserDocument]
+    pixKeyType: str
+    pixKey: str
+    countryCode: str
+
+
+class CciAccountData(TypedDict, total=False):
+    firstName: Optional[str]
+    middleName: Optional[str]
+    lastName: Optional[str]
+    companyName: Optional[str]
+    nationality: Optional[str]
+    kycProfile: Optional[AccountKycProfile]
+    phone: Optional[str]
+    email: Optional[str]
+    document: Union[CompanyUserDocument, PersonUserDocument]
+    cci: str
+    countryCode: str
+
+
+class SinpeAccountData(TypedDict, total=False):
+    firstName: Optional[str]
+    middleName: Optional[str]
+    lastName: Optional[str]
+    companyName: Optional[str]
+    nationality: Optional[str]
+    kycProfile: Optional[AccountKycProfile]
+    phone: Optional[str]
+    email: Optional[str]
+    document: Union[CompanyUserDocument, PersonUserDocument]
+    accountNumber: str
+    bankCode: str
+    bankName: Optional[str]
+    type: str
+    countryCode: str
+
+
+class SpiAccountData(TypedDict, total=False):
+    firstName: Optional[str]
+    middleName: Optional[str]
+    lastName: Optional[str]
+    companyName: Optional[str]
+    nationality: Optional[str]
+    kycProfile: Optional[AccountKycProfile]
+    phone: Optional[str]
+    email: Optional[str]
+    document: Union[CompanyUserDocument, PersonUserDocument]
+    accountNumber: str
+    bankCode: str
+    type: str
+    countryCode: str
+
+
+class SpiPyAccountData(TypedDict, total=False):
+    firstName: Optional[str]
+    middleName: Optional[str]
+    lastName: Optional[str]
+    companyName: Optional[str]
+    nationality: Optional[str]
+    kycProfile: Optional[AccountKycProfile]
+    phone: Optional[str]
+    email: Optional[str]
+    document: Union[CompanyUserDocument, PersonUserDocument]
+    accountNumber: str
+    bankCode: str
+    type: str
+    countryCode: str
+
+
+class SpiDoAccountData(TypedDict, total=False):
+    firstName: Optional[str]
+    middleName: Optional[str]
+    lastName: Optional[str]
+    companyName: Optional[str]
+    nationality: Optional[str]
+    kycProfile: Optional[AccountKycProfile]
+    email: str
+    document: Union[CompanyUserDocument, PersonUserDocument]
+    identifierType: str
+    bankCode: str
+    accountNumber: str
+    type: Optional[str]
+    phone: str
+    alias: str
+    countryCode: str
+
+
+class BrebAccountData(TypedDict, total=False):
+    firstName: Optional[str]
+    middleName: Optional[str]
+    lastName: Optional[str]
+    companyName: Optional[str]
+    email: Optional[str]
+    phone: Optional[str]
+    document: Optional[Union[CompanyUserDocument, PersonUserDocument]]
+    aliasType: Optional[str]
+    alias: str
+    countryCode: Optional[str]
+    nationality: Optional[str]
+    kycProfile: Optional[AccountKycProfile]
+
+
+AnyAccountData = Union[
+    WalletAccount,
+    PSEAccount,
+    SPEIAccount,
+    WireAccountData,
+    AchAccountData,
+    AchHnAccountData,
+    AchSvAccountData,
+    AchNiAccountData,
+    AchGtAccountData,
+    AchPaAccountData,
+    AchBoAccountData,
+    TransfiyaAccountData,
+    SwiftAccountData,
+    PixAccountData,
+    CciAccountData,
+    SinpeAccountData,
+    SpiAccountData,
+    SpiPyAccountData,
+    SpiDoAccountData,
+    BrebAccountData,
+]
+
+
 class AccountData(TypedDict, total=False):
     type: str
     userId: str
-    data: Union[WalletAccount, PSEAccount, SPEIAccount]
+    data: AnyAccountData
     externalId: Optional[str]
 
 
@@ -141,13 +495,20 @@ class AccountUpdateData(TypedDict, total=False):
 
 
 class AccountGetByQuery(TypedDict, total=False):
+    ids: Optional[str]
     userId: Optional[str]
     type: Optional[str]
     accountNumber: Optional[str]
     routingNumber: Optional[str]
     address: Optional[str]
     clabe: Optional[str]
+    cci: Optional[str]
     cvu: Optional[str]
+    firstName: Optional[str]
+    middleName: Optional[str]
+    lastName: Optional[str]
+    companyName: Optional[str]
+    email: Optional[str]
     limit: Optional[int]
     page: Optional[int]
 
@@ -156,7 +517,7 @@ class AccountByQueryResponse(TypedDict, total=False):
     id: str
     userId: str
     type: str
-    data: Union[PSEAccount, WalletAccount, SPEIAccount]
+    data: AnyAccountData
     createdAt: str
     updatedAt: str
 
@@ -171,7 +532,7 @@ class AccountCreateResponse(TypedDict, total=False):
     userId: str
     type: str
     status: str
-    data: Union[WalletAccount, PSEAccount, SPEIAccount]
+    data: AnyAccountData
     externalId: Optional[str]
     createdAt: str
     updatedAt: str

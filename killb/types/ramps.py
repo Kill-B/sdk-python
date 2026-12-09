@@ -1,4 +1,4 @@
-from typing import TypedDict, Optional, Any, Union
+from typing import Any, List, Optional, TypedDict, Union
 from enum import Enum
 from killb.types.quotations import FromCurrency, ToCurrency, CashInMethod, CashOutMethod
 
@@ -50,3 +50,18 @@ class CreateRampResponse(TypedDict, total=False):
 class GetRampQueryResponse(TypedDict, total=False):
     totalPage: int
     ramps: list[CreateRampResponse]
+
+
+class CreateRampAccount(TypedDict, total=False):
+    id: str
+    amount: Union[int, float]
+
+
+class PatchRampInput(TypedDict, total=False):
+    accounts: List[CreateRampAccount]
+
+
+class RampDocumentResponse(TypedDict, total=False):
+    documentType: str
+    filePath: str
+    uploadedAt: str

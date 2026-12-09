@@ -1,5 +1,6 @@
+from killb._helpers import encode_id
 from killb.api_requests import ApiRequests
-from killb.types.quotations import CreateQuotation, CreateQuotationResponse, SimulateQuotationResponse
+from killb.types.quotations import CreateQuotation, CreateQuotationResponse, SimulateQuotationResponse, UpdateQuotation
 
 
 class Quotation:
@@ -90,3 +91,19 @@ class Quotation:
            print(response)
         """
         return self.api_requests.request(method="POST", endpoint="quotations/simulation", json=data)
+
+    def get_by_id(self, quotation_id: str) -> CreateQuotationResponse:
+        """
+            Retrieves a quotation by its ID.
+        """
+        return self.api_requests.request(method="GET", endpoint=f"quotations/{encode_id(quotation_id)}")
+
+    def update(self, quotation_id: str, data: UpdateQuotation) -> CreateQuotationResponse:
+        """
+            Edits a quotation's amounts.
+
+            Example
+            -------
+            >>> client.Quotation.update(quotation["id"], {"fromAmount": 100, "toAmount": 400000})
+        """
+        return self.api_requests.request(method="PATCH", endpoint=f"quotations/{encode_id(quotation_id)}", json=data)
