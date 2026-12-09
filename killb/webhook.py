@@ -9,6 +9,9 @@ class Webhook:
     """
         A class to interact with the Webhook endpoints of the KillB API. A customer has one webhook.
 
+        The Client creates it with its ApiRequests. The first parameter is kept for the webhook secret, so
+        signature verification can live in this class too.
+
         Methods
         -------
         create(data) -> CreateWebhookResponse
@@ -16,7 +19,8 @@ class Webhook:
         update(data) -> UpdateWebhookResponse
         delete() -> None
     """
-    def __init__(self, api_requests: ApiRequests):
+    def __init__(self, secret: Optional[str] = None, api_requests: Optional[ApiRequests] = None):
+        self.secret = secret
         self.api_requests = api_requests
 
     def create(self, data: CreateWebhook) -> CreateWebhookResponse:

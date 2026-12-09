@@ -58,7 +58,7 @@ class Client:
         self.Conversions = Conversions(self.api_requests)
         self.Customer = Customer(self.api_requests)
         self.Banks = Banks(self.api_requests)
-        self.Webhook = Webhook(self.api_requests)
+        self.Webhook = Webhook(api_requests=self.api_requests)
         self.ChannelingOperationTypes = ChannelingOperationTypes(self.api_requests)
         self.Faker = Faker(self.api_requests)
 
