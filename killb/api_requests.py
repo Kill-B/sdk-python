@@ -99,14 +99,47 @@ class ApiRequests:
             self.refresh_token()
 
         url = f"{self.base_url}/{endpoint}"
-        response = re.request(method=method, url=url, headers=self.headers, **kwargs)
+        headers = {**self.headers, **(kwargs.pop("headers", None) or {})}
+        response = re.request(method=method, url=url, headers=headers, **kwargs)
+        return self.parse_response(response)
 
+    @staticmethod
+    def parse_response(response):
+        """
+            Raises on an error status and returns the parsed JSON body, or None when the body is empty.
+        """
         if response.status_code == 401:
             raise AuthenticationError("Authentication Failed")
         elif not response.ok:
             raise KillBApiError(f"Error: {response.status_code} - {response.text}")
-        
+
+        content = response.content
+        if isinstance(content, (bytes, str)) and not content.strip():
+            return None
         return response.json()
+
+    def logout(self):
+        """
+            Logs out and drops the cached access token.
+
+            The token is dropped whatever the API answers, including errors, timeouts and network errors,
+            which are still raised. With no cached token, or an expired one, no request is sent.
+
+            Returns:
+            -------
+            dict or None
+                The logout response, or None when no request was sent.
+        """
+        token = self.access_token
+        is_valid = token is not None and not self.token_expired()
+        self.access_token = None
+        self.token_expiry = None
+        self.headers["Authorization"] = None
+        if not is_valid:
+            return None
+        response = re.request(method="POST", url=f"{self.base_url}/auth/logout",
+                              headers={"Authorization": f"Bearer {token}"})
+        return self.parse_response(response)
 
     def authenticate(self):
         """

@@ -1,5 +1,9 @@
+from typing import Optional
+
+from killb._helpers import FileInput, encode_id, read_file
 from killb.api_requests import ApiRequests
-from killb.types.ramps import CreateRampResponse, CreateRampData, GetRampQueryResponse, GetRampQuery
+from killb.types.ramps import (CreateRampResponse, CreateRampData, GetRampQueryResponse, GetRampQuery, PatchRampInput,
+                               RampDocumentResponse)
 from urllib.parse import urlencode
 
 
@@ -90,3 +94,44 @@ class Ramps:
         """
         query_string = urlencode(data)
         return self.api_requests.request(method="GET", endpoint=f"ramps?{query_string}")
+
+    def get_by_id(self, ramp_id: str) -> CreateRampResponse:
+        """
+            Retrieves a ramp by its ID.
+        """
+        return self.api_requests.request(method="GET", endpoint=f"ramps/{encode_id(ramp_id)}")
+
+    def update(self, ramp_id: str, data: PatchRampInput) -> CreateRampResponse:
+        """
+            Edits a ramp's accounts.
+
+            Example
+            -------
+            >>> client.Ramps.update(ramp["id"], {"accounts": [{"id": account["id"], "amount": 100}]})
+        """
+        return self.api_requests.request(method="PATCH", endpoint=f"ramps/{encode_id(ramp_id)}", json=data)
+
+    def upload_document(self, ramp_id: str, document_type: str, file: FileInput,
+                        filename: Optional[str] = None) -> RampDocumentResponse:
+        """
+            Uploads a document for a ramp as multipart/form-data.
+
+            Parameters
+            ----------
+            ramp_id : str
+                The ramp ID.
+            document_type : str
+                The document type.
+            file : str | Path | bytes | binary file
+                A path, the content as bytes, or a file opened in binary mode.
+            filename : str, optional
+                Defaults to the path's base name, the open file's name or "document".
+
+            Raises
+            ------
+            FileNotFoundError, TypeError
+                Before any request, when the file can't be read or is of an unsupported type.
+        """
+        name, content = read_file(file, filename)
+        return self.api_requests.request(method="POST", endpoint=f"ramps/{encode_id(ramp_id)}/documents",
+                                         data={"documentType": document_type}, files={"file": (name, content)})

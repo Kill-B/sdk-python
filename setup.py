@@ -2,7 +2,7 @@ from setuptools import setup, find_packages
 
 setup(
     name="killb-sdk",
-    version="2.0.0",
+    version="2.1.0",
     packages=find_packages(),
     install_requires=['requests>=2.32.3,<3'],
     author="Kill-B",
