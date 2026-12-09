@@ -14,6 +14,8 @@ class RoutesTest(unittest.TestCase):
         call()
         self.assertEqual(self.http.last["method"], method)
         self.assertEqual(self.http.path, path)
+        self.assertEqual(self.http.last["headers"]["Authorization"], "Bearer token-1")
+        self.assertNotIn("Idempotency-Key", self.http.last["headers"])
         if body is not None:
             self.assertEqual(self.http.last["json"], body)
 
