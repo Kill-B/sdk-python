@@ -104,7 +104,7 @@ You can create account using the Account class:
 
 ### Resources
 
-`Client` exposes one attribute per resource: `Account`, `User`, `Quotation`, `Ramps`, `Savings`, `Payouts`, `Payins`, `Conversions`, `Customer`, `Banks`, `Webhook`, `ChannelingOperationTypes` and `Faker`. All values in the examples below are fictitious.
+`Client` exposes one attribute per resource: `Account`, `User`, `Quotation`, `Ramps`, `Payouts`, `Payins`, `Conversions`, `Customer`, `Banks`, `Webhook`, `ChannelingOperationTypes` and `Faker`. All values in the examples below are fictitious.
 
 ### Accounts
 
