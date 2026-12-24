@@ -1,7 +1,5 @@
 name: publish
 
-# Pull requests run the check job only. A published GitHub release runs the check job, then the publish job.
-# The pypi environment accepts only v* tags, and the PyPI trusted publisher trusts only this workflow in that environment.
 on:
   pull_request:
     branches: [main]
@@ -84,5 +82,4 @@ jobs:
           name: dist
           path: dist/
 
-      # PyPI trusted publishing (OIDC), no API token. A version already on PyPI makes this step fail; nothing is overwritten.
       - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
